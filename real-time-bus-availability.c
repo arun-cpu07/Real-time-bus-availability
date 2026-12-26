@@ -126,8 +126,45 @@ struct bus buses[5] = {
 
   return 0;
 }
+int calc_tot_fare(struct bus b[], int n) {
+    int rate = 0;
+    int id = b[n].bus_id;
+    switch (id) {
+        case 1:
+            rate = 2 * 10;
+            break;
+        case 2:
+            rate = 3 * 11;
+            break;
+        case 3:
+            rate = 2 * 15;
+            break;
+        case 7:
+            rate = 1 * 20;
+            break;
+    }
+    return rate;
+}
 
+void view_bus(struct bus b[]) {
+    int i;
+    printf("\n%-20s|  %-10s", "Bus name", "Bus ID");
+    for (i = 0; b[i].bus_id != 0; i++) {
+        printf("\n%-20s|  %-10d", b[i].name, b[i].bus_id);
+    }
+    printf("\n");
+}
 
+void view_bus_seats(struct bus b[], int n) {
+    int i;
+    for (i = 0; i < 10; i++) {
+        if (b[n].seat_booking_status[i] == 0) {
+            printf("Seat number: %2d  Available\n", i + 1);
+        } else {
+            printf("Seat number: %2d  Booked (Passenger: %s)\n", i + 1, b[n].passenger_name[i]);
+        }
+    }
+}
 void book_tickets(struct bus b[], int n, int seat_n, int seat_id) {
     int j, k;
     char clear_buf[5];
