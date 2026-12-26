@@ -196,3 +196,23 @@ void book_tickets(struct bus b[], int n, int seat_n, int seat_id) {
     printf("\nNumber of seats booked: %d", seat_n);
     printf("\nTotal fare: Rs. %d\n", calc_tot_fare(b, n) * seat_n);
 }
+
+void cancel_tickets(struct bus b[], int n, int seat_n, int seat_id) {
+    int j, k;
+
+    if (seat_id < 1 || (seat_id - 1 + seat_n) > 10) {
+        printf("\nInvalid seat range! Bus only has seats 1 to 10.\n");
+        return;
+    }
+
+    for (j = seat_id - 1, k = 0; k < seat_n; k++, j++) {
+        if (b[n].seat_booking_status[j] == 0) {
+            printf("\nSeat %d is already empty... Try booking it :)\n", j + 1);
+        } else {
+            b[n].seat_booking_status[j] = 0;
+            strcpy(b[n].passenger_name[j], "");
+            printf("\nSeat %d cancelled successfully!\n", j + 1);
+        }
+    }
+}
+
